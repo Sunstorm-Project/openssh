@@ -8,7 +8,8 @@ build_openssh() {
     local dest="${STAGING}/openssh"
     rm -rf "$dest" "${WORK}/openssh-${VERSION}"
 
-    download "${URL}" "${SOURCES}/openssh-${VERSION}.tar.gz"
+    download "${URL}" "${SOURCES}/openssh-${VERSION}.tar.gz" || return 1
+    verify_sha256 "${SOURCES}/openssh-${VERSION}.tar.gz" "${SHA256}" || return 1
     cd "$WORK" && tar xf "${SOURCES}/openssh-${VERSION}.tar.gz"
 
     # OpenSSH needs manual build because its make install uses host strip
