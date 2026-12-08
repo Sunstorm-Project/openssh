@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "files": {
+    "/etc/default/sst_sshd": {"preserve": true},
+    "/opt/sst/etc/ssh/ssh_config": {"preserve": true},
+    "/opt/sst/etc/ssh/sshd_config": {"preserve": true},
+    "/opt/sst/etc/ssh/ssh_host_rsa_key": {"preserve": true, "mode": "0600"},
+    "/opt/sst/etc/ssh/ssh_host_rsa_key.pub": {"preserve": true, "mode": "0644"},
+    "/opt/sst/etc/ssh/ssh_host_ecdsa_key": {"preserve": true, "mode": "0600"},
+    "/opt/sst/etc/ssh/ssh_host_ecdsa_key.pub": {"preserve": true, "mode": "0644"},
+    "/opt/sst/etc/ssh/ssh_host_ed25519_key": {"preserve": true, "mode": "0600"},
+    "/opt/sst/etc/ssh/ssh_host_ed25519_key.pub": {"preserve": true, "mode": "0644"}
+  }
+}
