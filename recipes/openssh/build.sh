@@ -5,6 +5,7 @@ SHA256="9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f99248398ae29d5b"
 
 build_openssh() {
     banner "Building: openssh ${VERSION}"
+    ensure_deps openssh || return 1
     local dest="${STAGING}/openssh"
     rm -rf "$dest" "${WORK}/openssh-${VERSION}"
 
@@ -26,6 +27,10 @@ build_openssh() {
     source_sst_cache
 
     log "  Configuring openssh..."
+    # The pre-auth child cannot reopen the host entropy socket after chroot.
+    # Select OpenSSH's fork-aware portable generator, seeded through OpenSSL.
+    ac_cv_func_arc4random=no ac_cv_func_arc4random_buf=no \
+    ac_cv_func_arc4random_stir=no ac_cv_func_arc4random_uniform=no \
     "${WORK}/openssh-${VERSION}/configure" \
         --host="${TARGET}" \
         --build="${BUILD}" \
